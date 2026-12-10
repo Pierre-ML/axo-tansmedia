@@ -16,8 +16,8 @@ await mkdir(`${dest}/diapos`, { recursive: true });
 const lire = async (n) => sharp(await readFile(croquis(n)));
 const ecrire = async (img, chemin) => writeFile(chemin, await img.png({ compressionLevel: 9 }).toBuffer());
 
-// Planches complètes
-for (let n = 1; n <= 7; n++) {
+// Planches complètes (les croquis 1 à 3 ne servent qu'en recadrage, plus bas)
+for (const n of [4, 5, 6, 7]) {
   await ecrire((await lire(n)).resize({ width: 1400, withoutEnlargement: true }), `${dest}/croquis/croquis-${n}.png`);
 }
 
