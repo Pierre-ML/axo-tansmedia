@@ -1,0 +1,25 @@
+---
+import Section from './Section.astro';
+import Cote from './Cote.astro';
+const missions = [
+  { nom: 'Secourir', texte: 'Atteindre des personnes prises dans un incendie, là où les équipes ne peuvent pas encore entrer.', horizon: 'Mission envisagée' },
+  { nom: 'Évacuer', texte: "Aider au transport des blessés. Un corps bas, quatre appuis et une queue pour garder l'équilibre.", horizon: 'Mission envisagée' },
+  { nom: 'Soigner', texte: "L'axolotl régénère ses membres. Nous voulons explorer ce que cette capacité pourrait apporter aux soins.", horizon: 'À long terme' },
+];
+---
+<Section id="missions" d={0.04} de="#f5f9f8" vers="#f5f9f8" etape="Recherche étudiante" titreId="titre-missions">
+  <div class="conteneur">
+    <h2 id="titre-missions" class="titre">Trois missions</h2>
+    <Cote d={0} graine={2} />
+    <ul class="missions">
+      {missions.map((m) => (
+        <li>
+          <h3 class="titre">{m.nom}</h3>
+          <p>{m.texte}</p>
+          <p class="horizon">{m.horizon}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="reserve">Capacités envisagées : des objectifs de recherche, non démontrés.</p>
+  </div>
+</Section>

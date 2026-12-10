@@ -1,0 +1,87 @@
+---
+import { Picture } from 'astro:assets';
+import Section from './Section.astro';
+import Gribouillis from './Gribouillis.astro';
+import c4 from '../assets/croquis/croquis-4.png';
+import c5 from '../assets/croquis/croquis-5.png';
+import c6 from '../assets/croquis/croquis-6.png';
+const dessin = { formats: ['avif', 'webp'], fallbackFormat: 'webp', widths: [420, 700, 1000, 1400], sizes: '(min-width: 960px) 600px, 92vw' };
+---
+<Section id="journal" d={0.74} de="#d9d0b9" vers="#b0a48b" etape="Journal de Melvyn" titreId="titre-journal" class="journal">
+  <div class="conteneur">
+    <h2 id="titre-journal" class="titre" data-muter style="--d:0.65">Journal de recherche</h2>
+
+    <article class="note" style="--d:0.55">
+      <Gribouillis graine={3} traits={7} />
+      <div class="texte">
+        <h3>Semaine 4, révision 11</h3>
+        <p>
+          Retour des profs. Ils ont lu le bilan. <q>Il faut toujours faire des modifications.</q>
+          Alors on modifie.
+        </p>
+        <p>
+          Alex a allongé les pattes pour franchir les décombres. Le cou aussi, pour voir au-dessus
+          de la fumée. Le visage est <del>moins rassurant</del> plus fonctionnel.
+        </p>
+        <p class="annotation" style="--penche:-4">les pattes : encore plus longues !</p>
+      </div>
+      <figure class="feuille derive" style="--penche:4">
+        <Picture src={c4} {...dessin} alt="Croquis n° 4 : AXO s'est étiré. Long cou, pattes maigres et articulées, yeux minuscules, branchies en pointes." />
+        <figcaption class="annotation" style="--penche:2">il ne sourit plus</figcaption>
+      </figure>
+    </article>
+
+    <article class="note inverse" style="--d:0.72">
+      <Gribouillis graine={9} traits={14} />
+      <div class="texte">
+        <h3>Semaine 7, révision <del>19</del> <del>23</del> 31</h3>
+        <p>
+          Pour soigner pendant qu'elle porte, il lui faut deux bras de plus. Sous la poitrine.
+          C'est <del>horrible</del> logique.
+        </p>
+        <p>
+          Quelqu'un a regardé le dessin longtemps. <q>Ça ressemble à rien.</q>
+          <del>Il a raison.</del> Il n'a pas compris. Personne n'a compris.
+        </p>
+        <p class="annotation" style="--penche:3">modifier la tête. modifier la tête.</p>
+      </div>
+      <figure class="feuille derive" style="--penche:-6">
+        <Picture src={c5} {...dessin} alt="Croquis n° 5 : une masse voûtée. La tête retombe sur le côté et deux petits bras supplémentaires pendent sous le torse." />
+        <figcaption class="annotation" style="--penche:-3">deux bras. pourquoi pas quatre ?</figcaption>
+      </figure>
+    </article>
+
+    <article class="note" style="--d:0.86">
+      <Gribouillis graine={17} traits={22} />
+      <div class="texte">
+        <h3>Semaine <del>11</del> <del>10</del> 12</h3>
+        <p>J'ai demandé à Alex une dernière version. Juste une.</p>
+        <p class="replique"><q>Ouais, je me casse.</q></p>
+        <p class="depart" data-depart><strong>Alex</strong> a quitté le projet</p>
+        <p>Pierre a fermé ses livres. <q>On n'y arrivera pas.</q></p>
+        <p class="replique"><del>On</del> <span class="rouge">Je</span> vais y arriver.</p>
+      </div>
+      <figure class="feuille derive" style="--penche:7">
+        <Picture src={c6} {...dessin} alt="Croquis n° 6 : une créature énorme et noircie de hachures, aux nombreux membres et aux longues antennes, au-dessus de l'ancien AXO dessiné en petit." />
+        <figcaption class="annotation" style="--penche:4">en bas : comme il était avant. ne plus regarder.</figcaption>
+      </figure>
+    </article>
+
+    <article class="note seul" style="--d:1">
+      <Gribouillis graine={23} traits={30} />
+      <div class="texte">
+        <h3>Semaine</h3>
+        <p>Je continue seul. Je dors à l'atelier. Les dessins sont meilleurs la nuit.</p>
+        <p class="litanie">
+          <span class="sr-only">Il faut toujours faire des modifications, répété sans fin.</span>
+          {Array.from({ length: 14 }, (_, i) => (
+            <span aria-hidden="true" style={`--i:${i}`}>
+              {i === 9 ? 'il faut toujours me modifier. ' : 'il faut toujours faire des modifications. '}
+            </span>
+          ))}
+        </p>
+        <p class="annotation grande" style="--penche:-5">ça ressemble à quelque chose, maintenant</p>
+      </div>
+    </article>
+  </div>
+</Section>

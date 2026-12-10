@@ -1,0 +1,13 @@
+---
+// La ligne de cote des croquis : droite au début, tremblée puis raturée ensuite.
+import { hasard } from '../scripts/hasard.js';
+const { d = 0, graine = 1 } = Astro.props;
+const r = hasard(graine);
+const trace = (amp, y) =>
+  Array.from({ length: 13 }, (_, i) => `${i ? 'L' : 'M'}${i * 25},${(y + (r() - 0.5) * amp).toFixed(1)}`).join(' ');
+---
+<svg class="cote" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+  <path d={`M0,4 V20 M300,4 V20 ${trace(d * d * 22, 12)}`} />
+  {d > 0.25 && <path d={trace(d * 20, 13)} opacity="0.6" />}
+  {d > 0.45 && <path class="rouge" d={trace(d * 26, 11)} />}
+</svg>

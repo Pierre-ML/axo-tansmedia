@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Entete from '../components/Entete.astro';
+import Accueil from '../components/Accueil.astro';
+import Missions from '../components/Missions.astro';
+import Anatomie from '../components/Anatomie.astro';
+import Bilan from '../components/Bilan.astro';
+import Equipe from '../components/Equipe.astro';
+import Cagnotte from '../components/Cagnotte.astro';
+import Journal from '../components/Journal.astro';
+import Fin from '../components/Fin.astro';
+import Fenetre from '../components/Fenetre.astro';
+import Gribouillis from '../components/Gribouillis.astro';
+---
+<Base
+  titre="AXO, le projet impossible"
+  description="Site fictif d'un court métrage étudiant : une nouvelle espèce inspirée de l'axolotl pour secourir, évacuer et soigner."
+>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <Entete />
+  <main id="contenu">
+    <Accueil />
+    <Missions />
+    <Anatomie />
+    <Bilan />
+    <Equipe />
+    <Cagnotte />
+    <Journal />
+    <Fin />
+  </main>
+  <footer class="pied">
+    <p>Projet fictif créé pour un court métrage étudiant. Aucun don n'est collecté.</p>
+    <a href="#accueil">Revenir au début</a>
+  </footer>
+  <div class="envahissement" aria-hidden="true">
+    <Gribouillis graine={31} traits={26} zone="bords" />
+  </div>
+  <Fenetre />
+</Base>

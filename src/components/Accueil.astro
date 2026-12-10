@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+import Section from './Section.astro';
+import croquis from '../assets/croquis/accueil.png';
+---
+<Section id="accueil" d={0} de="#f5f9f8" vers="#f5f9f8" etape="Recherche étudiante" titreId="titre-accueil" class="accueil">
+  <div class="conteneur accueil-grille">
+    <div>
+      <h1 id="titre-accueil" class="titre titre-geant">Une nouvelle espèce pour sauver des vies</h1>
+      <p class="chapo">
+        Inspiré de l'axolotl, AXO est pensé pour aller là où l'humain atteint ses limites :
+        secourir, évacuer et soigner.
+      </p>
+      <div class="actions">
+        <button type="button" class="bouton" data-soutenir aria-haspopup="dialog">Soutenir le projet</button>
+        <a class="lien" href="#missions">Découvrir ses missions</a>
+      </div>
+    </div>
+    <figure class="specimen">
+      <Picture
+        src={croquis}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[480, 800, 1100, 1400]}
+        sizes="(min-width: 960px) 56vw, 94vw"
+        loading="eager"
+        fetchpriority="high"
+        alt="Croquis au crayon d'AXO : un petit animal à quatre pattes, souriant, aux grands yeux, aux branchies en éventail et à la longue queue tachetée de bleu."
+      />
+      <figcaption>Recherche conceptuelle n° 1, dessin d'Alex</figcaption>
+    </figure>
+  </div>
+</Section>

@@ -1,0 +1,37 @@
+---
+import Section from './Section.astro';
+import Cote from './Cote.astro';
+import Planche from './Planche.astro';
+import dos from '../assets/croquis/anatomie-dos.png';
+import plaques from '../assets/croquis/anatomie-plaques.png';
+---
+<Section id="anatomie" d={0.18} de="#f5f9f8" vers="#f0f2ec" etape="Révision 3" titreId="titre-anatomie">
+  <div class="conteneur">
+    <h2 id="titre-anatomie" class="titre">L'anatomie</h2>
+    <Cote d={0.18} graine={5} />
+    <Planche
+      image={dos}
+      d={0.14}
+      titre="Une morphologie adaptée au secours"
+      alt="Croquis n° 2 : AXO, plus musclé, avec un dos large et creusé et une queue relevée."
+      notes={[
+        { x: 42, y: 45, nom: 'Dos large', texte: "Piste pour envisager le portage d'une personne." },
+        { x: 36, y: 87, nom: 'Appuis robustes', texte: 'Piste pour supporter une charge en mouvement.' },
+        { x: 80, y: 22, nom: 'Queue stabilisatrice', texte: "Piste pour aider à garder l'équilibre." },
+      ]}
+    />
+    <Planche
+      image={plaques}
+      d={0.26}
+      inverse
+      titre="Version suivante : se protéger"
+      alt="Croquis n° 3 : AXO porte des plaques sur le dos et les épaules, et ses branchies sont devenues pointues."
+      notes={[
+        { x: 62, y: 24, nom: 'Plaques dorsales', texte: 'Imaginées comme un bouclier contre la chaleur et les débris.' },
+        { x: 34, y: 89, nom: 'Doigts allongés', texte: 'Des pattes pensées pour saisir, aider et accompagner.' },
+        { x: 39, y: 14, nom: 'Branchies', texte: 'Elles se sont durcies depuis le dernier dessin. Ce n’était pas prévu.', trouble: true },
+      ]}
+    />
+    <p class="reserve">Faisabilité biologique : à évaluer.</p>
+  </div>
+</Section>

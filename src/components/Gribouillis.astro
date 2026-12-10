@@ -1,0 +1,20 @@
+---
+// Traits de crayon nerveux, générés au build.
+import { hasard } from '../scripts/hasard.js';
+const { graine = 1, traits = 18, zone = 'partout' } = Astro.props;
+const r = hasard(graine);
+const chemins = Array.from({ length: traits }, () => {
+  let x = r() * 1000;
+  const y = r() * 600;
+  if (zone === 'bords') x = r() < 0.5 ? r() * 90 - 40 : 950 + r() * 90;
+  const portee = zone === 'bords' ? 120 : 300;
+  const c = () => ((r() - 0.5) * portee).toFixed(0);
+  let d = `M${x.toFixed(0)},${y.toFixed(0)}`;
+  d += ` c${c()},${c()} ${c()},${c()} ${c()},${c()}`;
+  for (let i = 0; i < 3; i++) d += ` s${c()},${c()} ${c()},${c()}`;
+  return { d, w: (0.5 + r() * 1.4).toFixed(2) };
+});
+---
+<svg class="gribouillis" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+  {chemins.map((c) => <path d={c.d} stroke-width={c.w} pathLength="1" />)}
+</svg>

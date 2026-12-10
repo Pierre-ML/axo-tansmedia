@@ -1,0 +1,50 @@
+---
+import { Picture } from 'astro:assets';
+import Section from './Section.astro';
+import Cote from './Cote.astro';
+
+const fichiers = import.meta.glob('../assets/diapos/*.png', { eager: true });
+const images = Object.keys(fichiers).sort().map((k) => fichiers[k].default);
+
+const textes = [
+  "Une nouvelle espèce pour sauver des vies. Projet de fin d'année, premier bilan. Alex, Pierre, Melvyn. Croquis d'AXO.",
+  "Notre idée. Comment intervenir là où l'humain atteint ses limites ? Notre ambition : imaginer une espèce destinée au secours et à l'assistance aux personnes.",
+  "Les missions envisagées. 1, Secourir des personnes lors d'incendies. 2, Évacuer : aider au transport et à l'évacuation des blessés. 3, Soigner, à long terme : explorer des capacités utiles aux soins. Objectifs de recherche, non démontrés.",
+  "Une apparence rassurante. Silhouette douce, stabilité grâce à quatre appuis, pattes préhensiles, visage expressif. Recherche conceptuelle n° 1.",
+  "Une morphologie adaptée au secours. Dos large, appuis robustes, queue stabilisatrice. Intentions à étudier, pas des performances acquises. Recherche conceptuelle n° 2.",
+  "Première synthèse du concept. Protection par des plaques dorsales, mobilité sur quatre membres, assistance avec les pattes. Faisabilité biologique à évaluer.",
+  "Notre organisation. Alex : dessins et anatomie. Pierre : recherches biologiques et chimiques. Melvyn : coordination et recherches.",
+  "Nos premières avancées : définition des missions, premiers dessins, recherches documentaires, identification des premières contraintes. Stade actuel : conception théorique.",
+  "Obstacles et moyens. Manque d'expertise : accompagnement scientifique. Manque d'équipements : installations adaptées. Coûts importants : recherche de financements. Complexité biologique : étude de faisabilité.",
+  "Donner une chance à ce projet. « Nous sommes convaincus qu'avec des financements et un accompagnement, nous pouvons aller plus loin. » Quelles étapes devons-nous valider en premier ? Merci, Alex, Pierre et Melvyn.",
+];
+---
+<Section id="bilan" d={0.3} de="#f0f2ec" vers="#eae9de" etape="Premier bilan" titreId="titre-bilan">
+  <div class="conteneur">
+    <h2 id="titre-bilan" class="titre">Le premier bilan</h2>
+    <Cote d={0.3} graine={8} />
+    <p class="chapo">La présentation que nous avons défendue devant nos profs, telle quelle.</p>
+    <div class="carrousel" data-carrousel role="region" aria-roledescription="carrousel" aria-label="Les dix diapos du bilan">
+      <ul class="piste derive" style="--penche:2" tabindex="0" aria-label="Diapos, à parcourir avec les flèches gauche et droite">
+        {images.map((img, i) => (
+          <li>
+            <Picture
+              src={img}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[640, 1000, 1400, 1920]}
+              sizes="(min-width: 1100px) 1040px, 94vw"
+              alt={`Diapo ${i + 1}. ${textes[i]}`}
+            />
+          </li>
+        ))}
+      </ul>
+      <div class="commandes">
+        <button type="button" data-prec>Précédente</button>
+        <p data-compteur aria-live="polite">Diapo 1 sur {images.length}</p>
+        <button type="button" data-suiv>Suivante</button>
+      </div>
+    </div>
+    <p class="annotation" style="--penche:-3">les profs : « il faut toujours faire des modifications »</p>
+  </div>
+</Section>

@@ -1,0 +1,25 @@
+---
+import Section from './Section.astro';
+import Cote from './Cote.astro';
+const equipe = [
+  { nom: 'Alex', role: 'Dessins et anatomie', texte: "Dessine l'apparence de l'espèce et mène les études morphologiques.", parti: true },
+  { nom: 'Pierre', role: 'Recherches biologiques et chimiques', texte: 'Fait les recherches et étudie les contraintes du projet.' },
+  { nom: 'Melvyn', role: 'Coordination et recherches', texte: "Porte le projet, organise l'équipe et assure le suivi." },
+];
+---
+<Section id="equipe" d={0.4} de="#eae9de" vers="#e4dfcf" etape="Révision 7" titreId="titre-equipe">
+  <div class="conteneur">
+    <h2 id="titre-equipe" class="titre">L'équipe</h2>
+    <Cote d={0.4} graine={11} />
+    <ul class="equipe">
+      {equipe.map((p, i) => (
+        <li class:list={['derive', { partant: p.parti }]} style={`--penche:${[-2, 1.5, -1][i]}`}>
+          <h3 class="titre">{p.nom}</h3>
+          <p class="role">{p.role}</p>
+          <p>{p.texte}</p>
+          {p.parti && <p class="parti">a quitté le projet</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

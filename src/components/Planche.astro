@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+const { image, titre, alt, notes, d, inverse = false } = Astro.props;
+---
+<div class:list={['planche', { inverse }]} style={`--d:${d}`}>
+  <figure class="planche-dessin derive" style="--penche:-5">
+    <Picture
+      src={image}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[480, 800, 1100, 1400]}
+      sizes="(min-width: 960px) 60vw, 94vw"
+      alt={alt}
+    />
+    {notes.map((n, i) => (
+      <span class="repere" style={`left:${n.x}%;top:${n.y}%`} data-repere={i} aria-hidden="true">{i + 1}</span>
+    ))}
+  </figure>
+  <div>
+    <h3 class="titre">{titre}</h3>
+    <ol class="planche-notes">
+      {notes.map((n, i) => (
+        <li data-note={i} class:list={{ trouble: n.trouble }}>
+          <span class="numero" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h4>{n.nom}</h4>
+            <p>{n.texte}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>

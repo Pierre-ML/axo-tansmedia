@@ -1,0 +1,26 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/instrument-sans/wdth.css';
+import '@fontsource-variable/caveat';
+import '@fontsource/courier-prime/400.css';
+import '@fontsource/courier-prime/700.css';
+import '../styles/global.css';
+
+const { titre, description } = Astro.props;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f5f9f8" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/icone.png" />
+  </head>
+  <body>
+    <slot />
+    <script>import '../scripts/site.js';</script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+---
+import Section from './Section.astro';
+import Cote from './Cote.astro';
+---
+<Section id="cagnotte" d={0.5} de="#e4dfcf" vers="#d9d0b9" etape="Révision 9" titreId="titre-cagnotte">
+  <div class="conteneur etroit">
+    <h2 id="titre-cagnotte" class="titre" data-muter>La cagnotte</h2>
+    <Cote d={0.5} graine={14} />
+    <p class="chapo">
+      Accompagnement scientifique, installations adaptées, étude de faisabilité : sans financement,
+      AXO reste un <del>beau</del> dessin.
+    </p>
+    <p class="montant"><strong>3 214 €</strong> réunis sur 48 000 €</p>
+    <div class="jauge" role="meter" aria-label="Cagnotte fictive" aria-valuemin="0" aria-valuemax="48000" aria-valuenow="3214" aria-valuetext="3 214 euros sur 48 000, montant fictif">
+      <span style="width:6.7%"></span>
+    </div>
+    <p class="reserve">Objectif et montants fictifs.</p>
+    <button type="button" class="bouton" data-soutenir aria-haspopup="dialog">Soutenir le projet</button>
+  </div>
+</Section>

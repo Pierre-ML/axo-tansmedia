@@ -1,0 +1,22 @@
+---
+import { Picture } from 'astro:assets';
+import Gribouillis from './Gribouillis.astro';
+import c7 from '../assets/croquis/croquis-7.png';
+---
+<div class="seuil" data-d="0.92" data-de="#b0a48b" data-vers="#070605" data-etape="Révision ?" aria-hidden="true">
+  <Gribouillis graine={41} traits={60} />
+</div>
+<section id="fin" class="section fin" style="--d:1;--de:#070605;--vers:#070605" data-d="1" data-de="#070605" data-vers="#070605" data-etape="Une piste" aria-labelledby="titre-fin">
+  <h2 id="titre-fin" class="sr-only">La fin</h2>
+  <figure class="creature">
+    <Picture
+      src={c7}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[600, 900, 1400]}
+      sizes="(min-width: 900px) 860px, 100vw"
+      alt="Croquis n° 7 : un enchevêtrement de membres, de mains et de queues. Une petite tête d'axolotl aux yeux noirs en émerge. En bas, l'ancien dessin s'efface."
+    />
+  </figure>
+  <p class="piste-finale" data-apparaitre>C'est bon, j'ai enfin trouvé une piste.</p>
+</section>
