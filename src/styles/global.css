@@ -116,7 +116,6 @@
   .specimen img { width: 100%; height: auto; }
   /* Bords fondus : le dessin n'a pas de cadre. */
   .specimen img, .planche-dessin img {
-    mix-blend-mode: multiply;
     mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent), linear-gradient(transparent, #000 5% 95%, transparent);
     mask-composite: intersect;
   }
@@ -129,7 +128,9 @@
 
   /* ---------- Anatomie ---------- */
   .planche { display: grid; gap: 2rem; margin-top: clamp(3rem, 7vw, 6rem); align-items: center; }
-  .planche-dessin { position: relative; }
+  /* La fusion se fait sur le cadre : sa rotation isolerait celle de l'image. */
+  .planche-dessin { position: relative; mix-blend-mode: multiply; }
+  .specimen img { mix-blend-mode: multiply; }
   .planche-dessin img { display: block; width: 100%; height: auto; }
   .repere, .numero {
     display: grid; place-items: center; width: 1.9rem; height: 1.9rem; flex: none;
