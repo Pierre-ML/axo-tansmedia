@@ -19,6 +19,8 @@ npm run images    # régénère les images depuis les dossiers ..._CROQUIS et ..
 | un texte | `src/components/` (un fichier par section) |
 | les couleurs, la mise en page | `src/styles/global.css` |
 | le degré de dégradation d'une section | les attributs `d`, `de`, `vers` du composant (`--d` de 0 à 1) |
+| les interactions (accueil, cagnotte, nuit) | `src/scripts/interactions.js` et `src/styles/interactions.css` |
+| les mentions légales | `src/pages/mentions-legales.astro` |
 | les repères de l'anatomie | `x` et `y` (en %) dans `Anatomie.astro` |
 
 ## Mise en ligne : Cloudflare Pages

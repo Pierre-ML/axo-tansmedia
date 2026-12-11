@@ -1,0 +1,42 @@
+---
+import { Picture } from 'astro:assets';
+import c1 from '../assets/croquis/accueil.png';
+import c2 from '../assets/croquis/anatomie-dos.png';
+import c3 from '../assets/croquis/anatomie-plaques.png';
+import c4 from '../assets/croquis/croquis-4.png';
+import c5 from '../assets/croquis/croquis-5.png';
+import c6 from '../assets/croquis/croquis-6.png';
+import c7 from '../assets/croquis/croquis-7.png';
+
+const versions = [
+  { img: c1, nom: 'Révision 1', texte: 'Il souriait.' },
+  { img: c2, nom: 'Révision 3', texte: 'Un dos pour porter.' },
+  { img: c3, nom: 'Révision 6', texte: 'Des plaques pour se protéger.' },
+  { img: c4, nom: 'Révision 11', texte: 'De longues pattes pour enjamber.' },
+  { img: c5, nom: 'Révision 31', texte: 'Deux bras de plus.' },
+  { img: c6, nom: 'Révision 40', texte: "On voit encore l'ancien, en bas." },
+  { img: c7, nom: 'Révision ?', texte: 'Il ne reste plus de place sur la feuille.' },
+];
+---
+<section id="revisions" class="section nuit-section" style="--d:0.9;--de:#070605;--vers:#070605" data-d="0.94" data-de="#070605" data-vers="#070605" data-etape="Toutes les révisions" aria-labelledby="titre-revisions">
+  <div class="conteneur" data-revisions>
+    <h2 id="titre-revisions" class="titre">Remonter en arrière</h2>
+    <p class="chapo">Toutes les versions sont là. Fais glisser pour retrouver la première.</p>
+    <div class="table-lumineuse">
+      {versions.map((v, i) => (
+        <figure class:list={['version', { active: i === versions.length - 1 }]} data-version={i} data-nom={v.nom} data-texte={v.texte}>
+          <Picture src={v.img} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(min-width: 800px) 640px, 92vw" alt={`${v.nom} d'AXO. ${v.texte}`} />
+        </figure>
+      ))}
+    </div>
+    <label class="curseur">
+      <span class="sr-only">Choisir une révision</span>
+      <input type="range" min="0" max={versions.length - 1} value={versions.length - 1} step="1" />
+    </label>
+    <p class="legende-version" aria-live="polite">
+      <strong data-version-nom>{versions.at(-1).nom}</strong>
+      <span data-version-texte>{versions.at(-1).texte}</span>
+    </p>
+    <p class="refus" data-refus hidden>On ne revient pas en arrière.</p>
+  </div>
+</section>

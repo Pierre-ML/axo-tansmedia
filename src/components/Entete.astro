@@ -1,14 +1,43 @@
+---
+const liens = [
+  { id: 'missions', nom: 'Missions' },
+  { id: 'anatomie', nom: 'Anatomie' },
+  { id: 'bilan', nom: 'Bilan' },
+  { id: 'equipe', nom: 'Équipe' },
+  { id: 'cagnotte', nom: 'Cagnotte' },
+  { id: 'journal', nom: 'Journal' },
+  { id: 'revisions', nom: 'La nuit' },
+];
+---
 <header class="entete">
   <a class="marque" href="#accueil" aria-label="AXO, retour au début">
     <span>A</span><span>X</span><span>O</span>
   </a>
   <p class="etape" data-etape-affichee>Recherche étudiante</p>
-  <nav aria-label="Sections du site">
-    <a href="#missions">Missions</a>
-    <a href="#anatomie">Anatomie</a>
-    <a href="#bilan">Bilan</a>
-    <a href="#equipe">Équipe</a>
-    <a href="#journal">Journal</a>
+  <nav class="nav" aria-label="Sections du site">
+    {liens.map((l) => <a href={`#${l.id}`} data-lien={l.id}>{l.nom}</a>)}
+    <span class="nav-trait" aria-hidden="true" data-trait></span>
   </nav>
-  <button type="button" class="bouton bouton-petit" data-soutenir aria-haspopup="dialog">Soutenir</button>
+  <a class="bouton bouton-petit" href="#cagnotte">Soutenir</a>
+  <button type="button" class="burger" data-ouvrir-menu aria-haspopup="dialog" aria-label="Ouvrir le menu">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="avancee" aria-hidden="true"></span>
 </header>
+
+<dialog class="menu" data-menu aria-label="Menu">
+  <div class="menu-haut">
+    <p>Où aller ?</p>
+    <form method="dialog"><button class="menu-fermer">Fermer ✕</button></form>
+  </div>
+  <nav aria-label="Sections du site">
+    <ol>
+      {liens.map((l, i) => (
+        <li style={`--i:${i}`}>
+          <a href={`#${l.id}`} data-lien={l.id}><small>{String(i + 1).padStart(2, '0')}</small>{l.nom}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+  <a class="menu-legal" href="/mentions-legales">Mentions légales</a>
+</dialog>

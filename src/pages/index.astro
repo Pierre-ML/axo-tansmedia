@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/interactions.css';
 import Entete from '../components/Entete.astro';
 import Accueil from '../components/Accueil.astro';
 import Missions from '../components/Missions.astro';
@@ -31,9 +32,14 @@ import Gribouillis from '../components/Gribouillis.astro';
   <footer class="pied">
     <p>Projet fictif créé pour un court métrage étudiant. Aucun don n'est collecté.</p>
     <a href="#accueil">Revenir au début</a>
+    <a href="/mentions-legales">Mentions légales</a>
   </footer>
   <div class="envahissement" aria-hidden="true">
     <Gribouillis graine={31} traits={26} zone="bords" />
   </div>
   <Fenetre />
+  <script>
+    import '../scripts/site.js';
+    import '../scripts/interactions.js';
+  </script>
 </Base>

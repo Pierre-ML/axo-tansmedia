@@ -2,32 +2,56 @@
 import { Picture } from 'astro:assets';
 import Section from './Section.astro';
 import croquis from '../assets/croquis/accueil.png';
+
+const missions = [
+  { nom: 'Secourir', texte: 'Un regard calme, pour que la personne coincée ne panique pas.', x: 21, y: 15 },
+  { nom: 'Évacuer', texte: 'Un dos long et quatre appuis, pour porter sans basculer.', x: 52, y: 52 },
+  { nom: 'Soigner', texte: "Comme l'axolotl, il pourrait régénérer. Nous voulons comprendre comment.", x: 84, y: 82 },
+];
 ---
 <Section id="accueil" d={0} de="#f5f9f8" vers="#f5f9f8" etape="Recherche étudiante" titreId="titre-accueil" class="accueil">
+  <div class="calque" aria-hidden="true"></div>
   <div class="conteneur accueil-grille">
-    <div>
-      <h1 id="titre-accueil" class="titre titre-geant">Une nouvelle espèce pour sauver des vies</h1>
-      <p class="chapo">
-        Inspiré de l'axolotl, AXO est pensé pour aller là où l'humain atteint ses limites :
-        secourir, évacuer et soigner.
-      </p>
+    <div class="accueil-texte">
+      <p class="surtitre">Projet de recherche étudiant · fiction</p>
+      <h1 id="titre-accueil" class="titre titre-geant">
+        Une nouvelle espèce pour <em>sauver des vies</em>
+      </h1>
+      <p class="chapo">Inspiré de l'axolotl, AXO est pensé pour aller là où l'humain atteint ses limites.</p>
+      <div class="choix" role="group" aria-label="Les trois missions d'AXO">
+        {missions.map((m, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-mission={i} data-texte={m.texte}>{m.nom}</button>
+        ))}
+      </div>
+      <p class="choix-texte" data-mission-texte aria-live="polite">{missions[0].texte}</p>
       <div class="actions">
-        <button type="button" class="bouton" data-soutenir aria-haspopup="dialog">Soutenir le projet</button>
+        <a class="bouton" href="#cagnotte">Soutenir le projet</a>
         <a class="lien" href="#missions">Découvrir ses missions</a>
       </div>
     </div>
     <figure class="specimen">
-      <Picture
-        src={croquis}
-        formats={['avif', 'webp']}
-        fallbackFormat="webp"
-        widths={[480, 800, 1100, 1400]}
-        sizes="(min-width: 960px) 56vw, 94vw"
-        loading="eager"
-        fetchpriority="high"
-        alt="Croquis au crayon d'AXO : un petit animal à quatre pattes, souriant, aux grands yeux, aux branchies en éventail et à la longue queue tachetée de bleu."
-      />
-      <figcaption>Recherche conceptuelle n° 1, dessin d'Alex</figcaption>
+      <div class="scene-cadre" data-scene>
+        <button type="button" class="scene" data-chatouille aria-label="Dire bonjour à AXO">
+          <Picture
+            src={croquis}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            widths={[480, 800, 1100, 1400]}
+            sizes="(min-width: 960px) 56vw, 94vw"
+            loading="eager"
+            fetchpriority="high"
+            alt="Croquis au crayon d'AXO : un petit animal à quatre pattes, souriant, aux grands yeux, aux branchies en éventail et à la longue queue tachetée de bleu."
+          />
+        </button>
+        <div class="reperes-hero" aria-hidden="true">
+          {missions.map((m, i) => (
+            <span class:list={['cible', { actif: i === 0 }]} style={`left:${m.x}%;top:${m.y}%`} data-cible={i}></span>
+          ))}
+        </div>
+        <p class="bulle" data-bulle aria-live="polite" hidden></p>
+      </div>
+      <figcaption>Recherche conceptuelle n° 1, dessin d'Alex. <span>Touche-le.</span></figcaption>
     </figure>
   </div>
+  <a class="descendre" href="#missions">Faire défiler<span aria-hidden="true">↓</span></a>
 </Section>

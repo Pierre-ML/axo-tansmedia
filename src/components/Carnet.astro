@@ -1,0 +1,26 @@
+---
+const feuillets = [
+  { heure: '01:12', recto: 'Les pattes', verso: "Je les ai rallongées de 4 cm. Puis encore. Il passe au-dessus d'une voiture, maintenant.", x: 2, y: 4, r: -6 },
+  { heure: '02:47', recto: 'La tête', verso: "Les yeux gênaient. Un sauveteur n'a pas besoin d'être mignon.", x: 27, y: 36, r: 4 },
+  { heure: '03:05', recto: 'Alex', verso: "Appelé deux fois. Pas de réponse. Je garde sa place à l'atelier.", x: 51, y: 2, r: -2 },
+  { heure: '03:58', recto: 'Les bras', verso: 'Six. Un pour porter, un pour soigner, quatre au cas où.', x: 75, y: 33, r: 7 },
+  { heure: '04:30', recto: 'Les profs', verso: 'Je leur enverrai quand ce sera fini. Ce ne sera pas fini.', x: 8, y: 66, r: 3 },
+  { heure: '05:19', recto: 'Moi', verso: "J'ai vu mes mains sur la table. J'ai failli les dessiner sur lui.", x: 58, y: 66, r: -5 },
+];
+---
+<section id="carnet" class="section nuit-section" style="--d:0.95;--de:#070605;--vers:#070605" data-d="0.96" data-de="#070605" data-vers="#070605" data-etape="Carnet de nuit" aria-labelledby="titre-carnet">
+  <div class="conteneur">
+    <h2 id="titre-carnet" class="titre">Carnet de nuit</h2>
+    <p class="chapo">Les feuillets retrouvés sur la table. Retourne-les, déplace-les.</p>
+    <ul class="table-feuillets">
+      {feuillets.map((f) => (
+        <li style={`--x:${f.x}%;--y:${f.y}%;--r:${f.r}deg`}>
+          <button type="button" class="feuillet" aria-pressed="false">
+            <span class="face recto"><time>{f.heure}</time><b>{f.recto}</b></span>
+            <span class="face verso">{f.verso}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

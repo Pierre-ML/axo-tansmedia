@@ -1,20 +1,54 @@
 ---
 import Section from './Section.astro';
 import Cote from './Cote.astro';
+const dons = [
+  { montant: 50, nom: 'des crayons' },
+  { montant: 500, nom: 'un microscope' },
+  { montant: 5000, nom: 'une étude' },
+  { montant: 20000, nom: 'un laboratoire' },
+];
+const paliers = [
+  { part: 12.5, nom: 'Faisabilité' },
+  { part: 37.5, nom: 'Mentor' },
+  { part: 66, nom: 'Atelier' },
+  { part: 100, nom: 'AXO' },
+];
 ---
 <Section id="cagnotte" d={0.5} de="#e4dfcf" vers="#d9d0b9" etape="Révision 9" titreId="titre-cagnotte">
-  <div class="conteneur etroit">
+  <div class="conteneur etroit" data-cagnotte>
     <h2 id="titre-cagnotte" class="titre" data-muter>La cagnotte</h2>
     <Cote d={0.5} graine={14} />
     <p class="chapo">
       Accompagnement scientifique, installations adaptées, étude de faisabilité : sans financement,
       AXO reste un <del>beau</del> dessin.
     </p>
-    <p class="montant"><strong>3 214 €</strong> réunis sur 48 000 €</p>
-    <div class="jauge" role="meter" aria-label="Cagnotte fictive" aria-valuemin="0" aria-valuemax="48000" aria-valuenow="3214" aria-valuetext="3 214 euros sur 48 000, montant fictif">
-      <span style="width:6.7%"></span>
+
+    <p class="montant"><strong data-total>3 214 €</strong> réunis sur <span data-objectif>48 000 €</span></p>
+    <div class="jauge" role="meter" aria-label="Cagnotte fictive" aria-valuemin="0" aria-valuemax="48000" aria-valuenow="3214" aria-valuetext="3 214 euros sur 48 000, montant fictif" data-jauge>
+      <span style="width:6.7%" data-remplissage></span>
     </div>
-    <p class="reserve">Objectif et montants fictifs.</p>
-    <button type="button" class="bouton" data-soutenir aria-haspopup="dialog">Soutenir le projet</button>
+    <ol class="paliers" aria-label="Paliers">
+      {paliers.map((p) => <li style={`left:${p.part}%`} data-palier={p.part}>{p.nom}</li>)}
+    </ol>
+
+    <p class="invite" id="invite-don">Choisis un don pour voir ce qu'il change.</p>
+    <div class="dons" role="group" aria-labelledby="invite-don">
+      {dons.map((d) => (
+        <button type="button" data-don={d.montant}>
+          <strong>{d.montant.toLocaleString('fr-FR')} €</strong><span>{d.nom}</span>
+        </button>
+      ))}
+    </div>
+    <p class="reserve">
+      Simulation : rien n'est débité ni enregistré.
+      <button type="button" class="lien" data-soutenir aria-haspopup="dialog">En savoir plus</button>
+    </p>
+
+    <div class="financees" aria-live="polite">
+      <h3>Modifications financées</h3>
+      <ol data-financees><li class="vide">Aucune pour l'instant.</li></ol>
+    </div>
+
+    <p class="fil" aria-hidden="true"><span class="point"></span><span data-fil>Activité simulée : quelqu'un regarde le dessin.</span></p>
   </div>
 </Section>

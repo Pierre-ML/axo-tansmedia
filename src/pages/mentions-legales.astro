@@ -1,0 +1,54 @@
+---
+// Identité reprise du portfolio de l'éditeur ; l'hébergeur d'AXO est Cloudflare Pages.
+import Base from '../layouts/Base.astro';
+const courriel = 'mouilleseauxpierre50@gmail.com';
+---
+<Base titre="Mentions légales — AXO, le projet impossible" description="Éditeur, hébergeur et données personnelles du site fictif AXO.">
+  <main class="legal">
+    <a class="lien" href="/">← Retour au site</a>
+    <h1 class="titre">Mentions légales</h1>
+    <p><strong>AXO est une fiction.</strong> Ce site accompagne un court métrage étudiant (BUT MMI, R308). L'espèce, la recherche, la cagnotte, les montants et le journal sont inventés. Aucun don n'est collecté.</p>
+
+    <h2>Éditeur du site</h2>
+    <dl>
+      <dt>Nom</dt><dd>Pierre Mouilleseaux Lhuillier</dd>
+      <dt>Statut</dt><dd>Étudiant en BUT MMI</dd>
+      <dt>Lieu</dt><dd>Belfort, France</dd>
+      <dt>Contact</dt><dd><a href={`mailto:${courriel}`}>{courriel}</a></dd>
+      <dt>Directeur de la publication</dt><dd>Pierre Mouilleseaux Lhuillier</dd>
+    </dl>
+    <p>Site personnel, pédagogique et non commercial. L'adresse postale de l'éditeur n'est pas publiée : la loi l'autorise pour une personne physique éditant un site à titre non professionnel, dès lors que l'hébergeur est identifié ci-dessous.</p>
+
+    <h2>Hébergement</h2>
+    <dl>
+      <dt>Hébergeur</dt><dd>Cloudflare, Inc. (Cloudflare Pages)</dd>
+      <dt>Adresse</dt><dd>101 Townsend Street, San Francisco, CA 94107, États-Unis</dd>
+      <dt>Téléphone</dt><dd>+1 650 319 8930</dd>
+      <dt>Site</dt><dd><a href="https://www.cloudflare.com" rel="noopener noreferrer">www.cloudflare.com</a></dd>
+      <dt>Nom de domaine</dt><dd>Infomaniak</dd>
+    </dl>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, les croquis, la présentation et le code de ce site ont été préparés pour ce projet étudiant. Leur reproduction demande l'accord de leurs auteurs. Les polices Fraunces, Instrument Sans, Caveat et Courier Prime sont distribuées sous licence libre SIL Open Font License.</p>
+
+    <h2>Données personnelles et cookies</h2>
+    <p>Le site n'a ni formulaire, ni compte, ni paiement. Il ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Ce que tu fais sur la page (dons simulés, modifications) reste dans ton navigateur et disparaît au rechargement.</p>
+    <p>Comme tout hébergeur, Cloudflare traite des données techniques (dont l'adresse IP) pour livrer les pages et les protéger. Voir sa <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">politique de confidentialité</a>. Tu peux exercer tes droits d'accès, de rectification et d'effacement en écrivant à l'adresse ci-dessus, ou saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener noreferrer">cnil.fr</a>).</p>
+
+    <h2>Signaler un contenu</h2>
+    <p>Pour signaler une erreur ou un contenu qui pose problème, écris à <a href={`mailto:${courriel}`}>{courriel}</a>.</p>
+    <p class="reserve">Dernière mise à jour : 10 décembre 2026.</p>
+  </main>
+</Base>
+
+<style>
+  .legal { width: min(100% - 2 * var(--marge), 44rem); margin-inline: auto; padding-block: 3rem 5rem; }
+  .legal h1 { margin-block: 2rem 1.5rem; }
+  .legal h2 { margin-block: 2.5rem 0.75rem; font-family: var(--font-titre); font-size: 1.5rem; font-weight: 650; }
+  .legal p { margin-top: 0.9rem; }
+  .legal a { text-decoration: underline; text-underline-offset: 0.25em; }
+  .legal dl { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 0.35rem 1rem; }
+  .legal dt { font-weight: 650; }
+  .legal dd { overflow-wrap: anywhere; }
+  @media (max-width: 479px) { .legal dl { grid-template-columns: 1fr; } .legal dd { margin-bottom: 0.6rem; } }
+</style>

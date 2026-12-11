@@ -18,6 +18,35 @@ const etapeAffichee = $('[data-etape-affichee]');
 const themeColor = $('meta[name="theme-color"]');
 let mesures = [];
 
+/* ---------- Menu : rubrique en cours ---------- */
+const trait = $('[data-trait]');
+const liens = $$('[data-lien]');
+const rubriques = new Set(liens.map((l) => l.dataset.lien));
+let rubrique = '';
+function marquerLien(id) {
+  if (!id) return; // le seuil n'a pas d'identifiant : on garde la rubrique précédente
+  const nuit = ['carnet', 'modifier', 'fin'].includes(id) ? 'revisions' : id;
+  const cle = rubriques.has(nuit) ? nuit : '';
+  if (cle === rubrique) return;
+  rubrique = cle;
+  liens.forEach((l) => {
+    if (l.dataset.lien === cle) l.setAttribute('aria-current', 'location');
+    else l.removeAttribute('aria-current');
+  });
+  placerTrait();
+}
+function placerTrait() {
+  const actif = $('.nav [aria-current]');
+  trait.style.width = actif ? `${actif.offsetWidth}px` : '0px';
+  if (actif) trait.style.transform = `translateX(${actif.offsetLeft}px)`;
+}
+window.addEventListener('resize', placerTrait);
+document.fonts.ready.then(placerTrait);
+
+const menu = $('[data-menu]');
+$('[data-ouvrir-menu]').addEventListener('click', () => menu.showModal());
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.close(); });
+
 function mesurer() {
   mesures = zones.map((z) => ({
     ...z,
@@ -55,6 +84,10 @@ function maj() {
 
   const courante = mesures.findLast((m) => m.haut <= y) ?? mesures[0];
   if (etapeAffichee.textContent !== courante.etape) etapeAffichee.textContent = courante.etape;
+
+  const max = racine.scrollHeight - window.innerHeight;
+  racine.style.setProperty('--avance', (max > 0 ? window.scrollY / max : 0).toFixed(4));
+  marquerLien(courante.el.id);
 }
 
 let attente = false;
