@@ -1,0 +1,8 @@
+{
+  // Site entièrement statique : Cloudflare sert le dossier dist/, sans code Worker.
+  "name": "axo-tansmedia",
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    "directory": "./dist"
+  }
+}

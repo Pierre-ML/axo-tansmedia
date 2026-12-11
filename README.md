@@ -23,17 +23,16 @@ npm run images    # régénère les images depuis les dossiers ..._CROQUIS et ..
 | les mentions légales | `src/pages/mentions-legales.astro` |
 | les repères de l'anatomie | `x` et `y` (en %) dans `Anatomie.astro` |
 
-## Mise en ligne : Cloudflare Pages
+## Mise en ligne : Cloudflare Workers
 
-Adresse : `axo.pierre-mouilleseaux-lhuillier.fr` (projet Pages `axo`).
+Adresse : `axo.pierre-mouilleseaux-lhuillier.fr` (Worker `axo-tansmedia`, configuré dans `wrangler.jsonc`).
 
-Pour publier une modification, depuis le dossier du projet :
+Chaque envoi sur la branche `main` de GitHub déclenche la compilation (`npm run build`) puis la publication (`npx wrangler deploy`) :
 
 ```powershell
-npm run build
-npx wrangler pages deploy dist --project-name axo --branch main
+git push
 ```
 
-Domaine personnalisé (à faire une seule fois) : tableau de bord Cloudflare, **Workers & Pages**, `axo`, **Custom domains**. Si le DNS du domaine n'est pas chez Cloudflare, créer ensuite un CNAME `axo` vers l'adresse `.pages.dev` du projet.
+Domaine personnalisé (à faire une seule fois) : tableau de bord Cloudflare, **Workers & Pages**, `axo-tansmedia`, **Domains**.
 
 Le fichier `public/_headers` gère le noindex et le cache.
